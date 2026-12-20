@@ -77,7 +77,9 @@ local function getSystemName<U...>(system: System<U...>): string
 		else system
 
 	local name = debug.info(fn, "n")
-	if not name or string.len(name) == 0 then
+	-- Systems written as "{ system = function() end }" get the name "system", 
+	-- which doesn't say which system it is, so use the source and line.
+	if not name or string.len(name) == 0 or name == "system" then
 		local source, line = debug.info(fn, "sl")
 		name = `{source}:{line}`
 	end
